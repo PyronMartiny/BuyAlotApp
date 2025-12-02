@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:BuyAlotApp.Models"
+             x:Class="BuyAlotApp.Views.ViewProductsPage"
+             Title="Products">
+    <ScrollView>
+        <VerticalStackLayout>
+            <CollectionView x:Name="productsCollectionView" ItemsSource="{Binding Products}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10" Padding="10" BorderColor="LightGray" CornerRadius="5">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18"/>
+                                <Label Text="{Binding Type}" FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding Price, StringFormat='Price: {0:C}'}" FontSize="16"/>
+                                <Label Text="{Binding ProductId, StringFormat='ID: {0}'}" FontSize="12" TextColor="DarkGray"/>
+                                <HorizontalStackLayout Spacing="10">
+                                    <Button Text="Add to Cart" 
+                                            BackgroundColor="Green" 
+                                            TextColor="Black"
+                                            Clicked="OnAddToCartClicked"
+                                            BindingContext="{Binding .}"/>
+                                    <Button Text="Remove Product" 
+                                            BackgroundColor="Red" 
+                                            TextColor="Black"
+                                            Clicked="OnRemoveProductClicked"
+                                            BindingContext="{Binding .}"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="Back" 
+                    Clicked="OnBackClicked" 
+                    Margin="20"
+                    HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

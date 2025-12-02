@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BuyAlotApp.Views.LoginPage"
+             Title="Login">
+    <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="Center">
+        <Image Source="balogo.png" HeightRequest="120" HorizontalOptions="Center" />
+        <Label Text="Login" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+        <Entry x:Name="emailEntry" Placeholder="Email" Keyboard="Email" IsReadOnly="False" IsEnabled="True" HandlerChanged="OnEntryHandlerChanged"/>
+        <Entry x:Name="passwordEntry" Placeholder="Password" IsPassword="True" Keyboard="Text" IsReadOnly="False" IsEnabled="True"/>
+        <Button Text="Login" Clicked="OnLoginClicked"/>
+        <Button Text="Register" Clicked="OnRegisterClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

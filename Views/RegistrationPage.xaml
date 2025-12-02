@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BuyAlotApp.Views.RegistrationPage"
+             Title="Register">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Register" FontAttributes="Bold" FontSize="24" HorizontalOptions="Center"/>
+            <Entry x:Name="firstNameEntry" Placeholder="First Name" Keyboard="Text" IsReadOnly="False" IsEnabled="True" HandlerChanged="OnEntryHandlerChanged"/>
+            <Entry x:Name="lastNameEntry" Placeholder="Last Name" Keyboard="Text" IsReadOnly="False" IsEnabled="True" HandlerChanged="OnEntryHandlerChanged"/>
+            <Entry x:Name="emailEntry" Placeholder="Email" Keyboard="Email" IsReadOnly="False" IsEnabled="True" HandlerChanged="OnEntryHandlerChanged"/>
+            <Entry x:Name="passwordEntry" Placeholder="Password" IsPassword="True" Keyboard="Text" IsReadOnly="False" IsEnabled="True"/>
+            <Entry x:Name="mobileEntry" Placeholder="Mobile Number" Keyboard="Telephone" IsReadOnly="False" IsEnabled="True" HandlerChanged="OnEntryHandlerChanged"/>
+            <Entry x:Name="addressEntry" Placeholder="Address" Keyboard="Text" IsReadOnly="False" IsEnabled="True" HandlerChanged="OnEntryHandlerChanged"/>
+            <Button Text="Register" Clicked="OnRegisterClicked"/>
+            <Button Text="Back to Login" Clicked="OnLoginClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
